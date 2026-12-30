@@ -5,17 +5,18 @@ autosplit: true
 maxRetries: 5
 runtime:
  language: ruby
- version: '3.0.2'
+ version: '3.1.2'
 
 concurrency: 2
 testDiscovery:
   type: raw
   mode: remote
   command: snooper --featureFilePaths=features/ --frameWork=java
-testRunnerCommand: bundle exec cucumber "$test" --format html --out cucumber_results.html
+testRunnerCommand: bundle exec cucumber "$test" --format pretty --format html --out cucumber_results.html
 pre:
-  - bundle install 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+  - gem install bundler -v 2.5.9
+  - bundle install
+cacheKey: 'win-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - ./vendor/bundle
 report: true
@@ -24,5 +25,6 @@ partialReports:
  type: html
 env:
    CONFIG_NAME: "win"
+   BUNDLER_VERSION: "2.5.9"
 
 jobLabel: [selenium-capybara, win, autosplit-simple]
