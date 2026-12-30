@@ -1,14 +1,19 @@
 ---
 version: "0.1"
 matrix:
-  os: [mac]
+  os: [mac13]
   files: ["features/todo1.feature", "features/todo2.feature"]
 runson: ${matrix.os}
 testSuites:
-  - bundle exec cucumber "$files" --format html --out cucumber_results.html
+  - bundle exec cucumber "$files" --format pretty --format html --out cucumber_results.html
+runtime:
+  language: ruby
+  version: "3.1.2"
+
 pre:
-  - bundle install --deployment
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+  - bundle config set --local path vendor/bundle
+  - bundle install
+cacheKey: 'mac-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - ./vendor/bundle
 uploadArtefacts:
@@ -19,8 +24,6 @@ report: true
 partialReports:
  location: cucumber_results.html
  type: html
-env:
-  AccessKey: ${{.secrets.AccessKey}}
 env:
    CONFIG_NAME: "mac"
 

@@ -14,11 +14,15 @@ end
 
 Then /^I should see new item in list "([^\"]*)"$/ do |keys|
   expect(page).to have_content(keys)
-  page.execute_script('lambda-status=Passed');
+  page.execute_script('lambda-status=passed');
 end
 
-Then /^I should open Playground$/ do
-  visit "https://www.lambdatest.com/selenium-playground/"
-  page.find(:xpath, "//a[contains(text(),'Simple Form Demo')]").click
+Then /^the first two items should be checked$/ do
+  expect(page).to have_checked_field('li1')
+  expect(page).to have_checked_field('li2')
+end
 
+Then /^I should reopen the To-do app$/ do
+  visit "https://www.testmuai.com/selenium-playground/todo-app/"
+  expect(page).to have_css("#sampletodotext", wait: 30)
 end

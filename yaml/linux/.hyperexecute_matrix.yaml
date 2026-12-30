@@ -5,15 +5,15 @@ matrix:
   files: ["features/todo1.feature", "features/todo2.feature"]
 runson: ${matrix.os}
 
-runtime:
- language: ruby
- version: '3.0.2'
+# No runtime block: there is no Ruby download for this Ubuntu 20.04 image, so the preinstalled Ruby is used.
 
 testSuites:
-  - bundle exec cucumber "$files" --format html --out cucumber_results.html
+  - bundle exec cucumber "$files" --format pretty --format html --out cucumber_results.html
 pre:
-  - bundle install 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+  - rm -f Gemfile.lock
+  - bundle config set --local path vendor/bundle
+  - bundle install
+cacheKey: 'linux-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - ./vendor/bundle
 uploadArtefacts:

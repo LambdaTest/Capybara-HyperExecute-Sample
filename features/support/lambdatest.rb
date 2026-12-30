@@ -2,15 +2,6 @@ require 'yaml'
 require 'selenium/webdriver'
 require 'capybara/cucumber'
 
-# monkey patch to avoid reset sessions
-class Capybara::Selenium::Driver < Capybara::Driver::Base
-  def reset!
-    if @browser
-      @browser.navigate.to('about:blank')
-    end
-  end
-end
-
 TASK_ID = (ENV['TASK_ID'] || 0).to_i
 CONFIG_NAME = ENV['CONFIG_NAME'] || 'single'
 
@@ -23,23 +14,29 @@ Capybara.register_driver :lambdatest do |app|
 
 
   options = Selenium::WebDriver::Chrome::Options.new
-  capabilities = Selenium::WebDriver::Remote::Capabilities.chrome(
-      "browserName"=>"chrome", 
-      "version"=>"latest",
-      "build"=>"hyperexecute-capybara-lambdatest",
-      "name"=>"capybara-lambdatest",
-      "video"=>true,
-      "network"=>true,
-      "console"=>true,
-      "visual"=>true 
+  options.browser_version = "latest"
+  options.add_option("LT:Options", {
+    "build" => "hyperexecute-capybara-lambdatest",
+    "name" => "capybara-lambdatest",
+    "video" => true,
+    "network" => true,
+    "console" => true,
+    "visual" => true
+  })
+
+  driver = Capybara::Selenium::Driver.new(app,
+    browser: :remote,
+    url: "https://#{CONFIG['user']}:#{CONFIG['key']}@#{CONFIG['server']}/wd/hub",
+    capabilities: options
   )
 
+  # Capybara's Chrome reset clears storage for origin "*", which current Chrome rejects and which
+  # failed every scenario in teardown. A singleton method overrides the Chrome specialization.
+  def driver.reset!
+    @browser&.navigate&.to('about:blank')
+  end
 
-  Capybara::Selenium::Driver.new(app,
-  browser: :remote,
-  url: "https://#{CONFIG['user']}:#{CONFIG['key']}@#{CONFIG['server']}/wd/hub",
-  options: capabilities,
-)
+  driver
 end
 
 Capybara.default_driver = :lambdatest

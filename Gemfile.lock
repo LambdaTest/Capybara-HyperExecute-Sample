@@ -46,17 +46,17 @@ EM
     mime-types (2.99.3)
     mini_mime (1.1.5)
     multi_test (1.1.0)
-    nokogiri (1.16.4-aarch64-linux)
+    nokogiri (1.18.10-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.16.4-arm-linux)
+    nokogiri (1.18.10-arm-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.16.4-arm64-darwin)
+    nokogiri (1.18.10-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.16.4-x86-linux)
+    nokogiri (1.18.10-x64-mingw-ucrt)
       racc (~> 1.4)
-    nokogiri (1.16.4-x86_64-darwin)
+    nokogiri (1.18.10-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.16.4-x86_64-linux)
+    nokogiri (1.18.10-x86_64-linux-gnu)
       racc (~> 1.4)
     parallel (1.24.0)
     parallel_tests (4.7.1)
@@ -83,8 +83,7 @@ EM
       rspec-support (~> 3.13.0)
     rspec-support (3.13.1)
     rubyzip (2.3.2)
-    selenium-webdriver (4.9.1)
-      base64 (~> 0.2)
+    selenium-webdriver (4.9.0)
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
@@ -98,19 +97,19 @@ PLATFORMS
   aarch64-linux
   arm-linux
   arm64-darwin
-  x86-linux
+  x64-mingw-ucrt
   x86_64-darwin
   x86_64-linux
 
 DEPENDENCIES
   capybara
-  cucumber
+  cucumber (= 9.2.0)
   ffi
   mime-types (~> 2.0)
   parallel_tests
   rake
   rspec
-  selenium-webdriver (= 4.9.1)
+  selenium-webdriver (= 4.9.0)
 
 BUNDLED WITH
    2.5.9
