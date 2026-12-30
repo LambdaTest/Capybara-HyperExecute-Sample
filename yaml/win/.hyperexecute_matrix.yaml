@@ -7,13 +7,14 @@ runson: ${matrix.os}
 
 runtime:
  language: ruby
- version: '3.0.2'
+ version: '3.1.2'
 
 testSuites:
-  - bundle exec cucumber "$files" --format html --out cucumber_results.html
+  - bundle exec cucumber "$files" --format pretty --format html --out cucumber_results.html
 pre:
-  - bundle install 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+  - gem install bundler -v 2.5.9
+  - bundle install
+cacheKey: 'win-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - ./vendor/bundle
 uploadArtefacts:
@@ -27,5 +28,6 @@ partialReports:
 
 env:
    CONFIG_NAME: "win"
+   BUNDLER_VERSION: "2.5.9"
 
 jobLabel: [selenium-capybara, win, matrix]
