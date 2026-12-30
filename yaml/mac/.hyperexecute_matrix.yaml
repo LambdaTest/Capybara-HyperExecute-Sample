@@ -11,7 +11,6 @@ runtime:
   version: "3.1.2"
 
 pre:
-  - rm -f Gemfile.lock
   - bundle config set --local path vendor/bundle
   - bundle install
 cacheKey: 'mac-{{ checksum "Gemfile.lock" }}'
