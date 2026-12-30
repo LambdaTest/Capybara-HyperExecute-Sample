@@ -17,6 +17,11 @@ Then /^I should see new item in list "([^\"]*)"$/ do |keys|
   page.execute_script('lambda-status=passed');
 end
 
+Then /^the first two items should be checked$/ do
+  expect(page).to have_checked_field('li1')
+  expect(page).to have_checked_field('li2')
+end
+
 Then /^I should reopen the To-do app$/ do
   visit "https://www.testmuai.com/selenium-playground/todo-app/"
   expect(page).to have_css("#sampletodotext", wait: 30)
