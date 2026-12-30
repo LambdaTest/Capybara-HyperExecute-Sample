@@ -9,19 +9,18 @@ retryOnFailure: true
 maxRetries: 5
 concurrency: 2
 
-runtime:
- language: ruby
- version: '3.0.2'
+# No runtime block: there is no Ruby download for this Ubuntu 20.04 image, so the preinstalled Ruby is used.
 
 testDiscovery:
   type: raw
   mode: remote
   command: snooper --featureFilePaths=features/ --frameWork=java
-testRunnerCommand: bundle exec cucumber "$test" --format html --out cucumber_results.html
+testRunnerCommand: bundle exec cucumber "$test" --format pretty --format html --out cucumber_results.html
 pre:
-  - gem install bundler:2.5.9
-  - bundle install 
-cacheKey: '{{ checksum "Gemfile.lock" }}'
+  - rm -f Gemfile.lock
+  - bundle config set --local path vendor/bundle
+  - bundle install
+cacheKey: 'linux-{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
   - ./vendor/bundle
 uploadArtefacts:
