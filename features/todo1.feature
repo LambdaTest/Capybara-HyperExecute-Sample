@@ -8,4 +8,4 @@ Background:
     When I click on second item
     When I add new item "New item to the list"
     Then I should see new item in list "New item to the list"
-    Then I should open Playground
+    Then I should reopen the To-do app
